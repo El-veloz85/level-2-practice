@@ -7,43 +7,74 @@ const button = document.getElementById("load-btn");
 const statusText = document.getElementById("status");
 const recipeArea = document.getElementById("recipe");
 
-
 async function loadRecipe() {
-  const url = "https://dummyjson.com/recipes/" + input.value;
+  try {
+    const url = "https://dummyjson.com/recipes/" + input.value;
+    recipeArea.textContent = "";
+    statusText.textContent = "Loading...";
 
-  recipeArea.textContent = "";   // clear the old recipe first
+    const response = await fetch(url);
+    if (!response.ok) {
+      statusText.textContent = "No recipe with that number. Try 1 to 50.";
+      return;
+    }
 
-  // ---------- Step 2 goes here (loading message) ----------
+    const recipe = await response.json();
+    statusText.textContent = "";
+    console.log(recipe);
 
+    const card = document.createElement("div");
+    card.className = "card p-3";
 
-  const response = await fetch(url);
+    const title = document.createElement("h2");
+    title.className = "h4";
+    title.textContent = recipe.name;
+    card.appendChild(title);
 
-  // ---------- Step 3 goes here (no recipe with that number) ----------
+    const cuisine = document.createElement("p");
+    cuisine.textContent = "Cuisine: " + recipe.cuisine;
+    card.appendChild(cuisine);
 
+    const time = document.createElement("p");
+    time.textContent = "Ready in " + recipe.prepTimeMinutes + " minutes";
+    card.appendChild(time);
+
+    recipeArea.appendChild(card);
+  } catch (error) {
+    statusText.textContent =
+      "Can't reach the recipe server. Check your internet.";
+  }
 
   const recipe = await response.json();
-  console.log(recipe);   // look at ALL the fields in the console, then pick a few
-
-  // ---------- Step 1: show a few fields ----------
-  // EXAMPLE: a card with the recipe's name. Same 4 moves as Week 4.
-  const card = document.createElement("div");
-  card.className = "card p-3";
-
-  const title = document.createElement("h2");
-  title.className = "h4";
-  title.textContent = recipe.name;
-  card.appendChild(title);
-
-  recipeArea.appendChild(card);
-
-  // YOUR TURN: add 2 more fields to the card, under the title. For example:
-  //   a <p> with the cuisine:           "Cuisine: Italian"
-  //   a <p> with the prep time:         "Ready in 20 minutes"   (recipe.prepTimeMinutes)
-  // Each one: createElement, textContent, card.appendChild.
+  statusText.textContent = "";
+  console.log(recipe); // look at ALL the fields in the console, then pick a few
 }
 
-button.addEventListener("click", loadRecipe);
+// ---------- Step 1: show a few fields ----------
+// EXAMPLE: a card with the recipe's name. Same 4 moves as Week 4.
+const card = document.createElement("div");
+card.className = "card p-3";
 
+const title = document.createElement("h2");
+title.className = "h4";
+title.textContent = recipe.name;
+card.appendChild(title);
+
+recipeArea.appendChild(card);
+
+// YOUR TURN: add 2 more fields to the card, under the title. For example:
+//   a <p> with the cuisine:           "Cuisine: Italian"
+//   a <p> with the prep time:         "Ready in 20 minutes"   (recipe.prepTimeMinutes)
+// Each one: createElement, textContent, card.appendChild.
+const difficulty = document.createElement("p");
+difficulty.textContent = "Difficulty: " + recipe.difficulty;
+card.appendChild(difficulty);
+
+const cookTimeMinutes = document.createElement("p");
+cookTimeMinutes.textContent = "Ready in " + recipe.cookTimeMinutes + " minutes";
+card.appendChild(cookTimeMinutes);
+
+button.addEventListener("click", loadRecipe);
 
 // ---------- Step 2: a loading message ----------
 // The request takes a moment. Tell the user something is happening.
@@ -52,7 +83,6 @@ button.addEventListener("click", loadRecipe);
 // Then, right after the line  const recipe = await response.json();  add:
 //   statusText.textContent = "";
 // Check: in DevTools → Network, set "No throttling" to "Slow 4G". Click. You see "Loading...".
-
 
 // ---------- Step 3: no recipe with that number ----------
 // Try number 9999. The card says "undefined". Look at the console: the server answered
@@ -65,7 +95,6 @@ button.addEventListener("click", loadRecipe);
 //   }
 // Check: 9999 shows your message. 1 still shows a recipe.
 
-
 // ---------- Step 4: no internet ----------
 // In DevTools → Network, set "No throttling" to "Offline". Click. Red error in the console,
 // and the page just says "Loading..." forever.
@@ -77,7 +106,6 @@ button.addEventListener("click", loadRecipe);
 //     statusText.textContent = "Can't reach the recipe server. Check your internet.";
 //   }
 // Check: Offline shows your message. Set it back to "No throttling" and it works again.
-
 
 // ---------- Extra (if you finish early) ----------
 // 1. Show the ingredients as a list: createElement("ul"), then recipe.ingredients.forEach(...)
