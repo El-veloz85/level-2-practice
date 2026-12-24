@@ -9,7 +9,6 @@ const clearButton = document.getElementById("clear-btn");
 
 let favorites = [];
 
-
 // Step 1: search and show the names
 //   - Make an async function called searchShows.
 //   - Inside it: make url with searchBox.value on the end of
@@ -20,7 +19,11 @@ let favorites = [];
 //     When row is clicked, call addFavorite(item.show.name). Add row to results.
 //   - After the function: searchButton calls searchShows on click.
 
-
+async function searchShows() {
+  const url = `https://api.tvmaze.com/search/shows?q=${searchBox.value}`;
+  const response = await fetch(url);
+  const data = await response.json;
+}
 
 // Step 2: click a name to add it to favorites, and save it
 //   - Make a function called addFavorite that takes name.
@@ -28,15 +31,11 @@ let favorites = [];
 //   - Save favorites in localStorage as "favorites" (use JSON.stringify).
 //   - Call showFavorites().
 
-
-
 // Step 3: show the favorites list
 //   - Make a function called showFavorites.
 //   - Set favoritesList.textContent to "".
 //   - forEach over favorites: make an li called row with the text name.
 //     Add row to favoritesList.
-
-
 
 // Step 4: load saved favorites when the page opens (not inside a function)
 //   - Get "favorites" from localStorage into a variable called saved.
