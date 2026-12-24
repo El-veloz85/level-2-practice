@@ -58,7 +58,7 @@ searchButton.addEventListener("click", search);
 //   - Save myList in localStorage as "myList" (use JSON.stringify).
 //   - Call showList().
 
-function addTolist(name) {
+function addToList(name) {
   myList.push(name);
   localStorage.setItem("myList", JSON.stringify(myList));
   showList();
@@ -89,3 +89,9 @@ if (saved) {
   myList = JSON.parse(saved);
 }
 showList();
+
+clearButton.addEventListener("click", function () {
+  myList = [];
+  localStorage.removeItem("myList");
+  showList();
+});
