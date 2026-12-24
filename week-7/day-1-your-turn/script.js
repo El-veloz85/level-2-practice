@@ -26,7 +26,7 @@ let myList = [];
 //   - After the function: searchButton calls search on click.
 
 async function search() {
-  const url = `https://openlivrary.org/search.json?q=${searchBox.value}&limit=10`;
+  const url = `https://openlibrary.org/search.json?q=${searchBox.value}&limit=10`;
   const response = await fetch(url);
   const data = await response.json();
   const items = data.docs;
@@ -44,12 +44,13 @@ async function search() {
     addButton.className = "btn btn-outline-warning btn-sm";
     addButton.textContent = "★ Add";
     addButton.addEventListener("click", function () {
-      addTolist(name);
+      addToList(name);
     });
     row.appendChild(addButton);
-    resukts.appendChild(row);
+    results.appendChild(row);
   });
 }
+searchButton.addEventListener("click", search);
 
 // Step 2: add a name to myList, and save it
 //   - Make a function called addToList that takes name.
@@ -59,7 +60,7 @@ async function search() {
 
 function addTolist(name) {
   myList.push(name);
-  localStorage.setItem("myList", JSON.stringnify(myList));
+  localStorage.setItem("myList", JSON.stringify(myList));
   showList();
 }
 
